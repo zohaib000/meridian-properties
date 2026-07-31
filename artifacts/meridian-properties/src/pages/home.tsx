@@ -1,0 +1,383 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Search, MapPin, Bed, Bath, ArrowRight, Menu, X } from 'lucide-react';
+
+import heroBg from '@assets/generated_images/hero-estate.jpg';
+import listing1 from '@assets/generated_images/listing-1.jpg';
+import listing2 from '@assets/generated_images/listing-2.jpg';
+import listing3 from '@assets/generated_images/listing-3.jpg';
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.2 } }
+};
+
+function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollTo = (id: string) => {
+    setMobileMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <>
+      <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 border-b ${scrolled ? 'bg-white/95 backdrop-blur-md text-primary border-gray-200 py-4' : 'bg-transparent text-white border-transparent py-6'}`}>
+        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          <div className="font-serif text-2xl tracking-widest uppercase flex items-center cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            Meridian
+            <span className={`italic text-xl ml-1 ${scrolled ? 'text-primary/70' : 'text-white/70'}`}>Properties</span>
+          </div>
+          <div className="hidden md:flex space-x-10 text-xs tracking-[0.2em] uppercase font-medium">
+            <button onClick={() => scrollTo('portfolio')} className="hover:opacity-60 transition-opacity">Portfolio</button>
+            <button onClick={() => scrollTo('philosophy')} className="hover:opacity-60 transition-opacity">Philosophy</button>
+            <button onClick={() => scrollTo('contact')} className="hover:opacity-60 transition-opacity">Contact</button>
+          </div>
+          <button className="md:hidden" onClick={() => setMobileMenuOpen(true)}>
+            <Menu className="w-6 h-6" />
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="fixed inset-0 z-[60] bg-white flex flex-col items-center justify-center space-y-8 text-primary"
+          >
+            <button className="absolute top-6 right-6" onClick={() => setMobileMenuOpen(false)}>
+              <X className="w-8 h-8" />
+            </button>
+            <button onClick={() => scrollTo('portfolio')} className="text-2xl font-serif tracking-widest uppercase hover:opacity-60 transition-opacity">Portfolio</button>
+            <button onClick={() => scrollTo('philosophy')} className="text-2xl font-serif tracking-widest uppercase hover:opacity-60 transition-opacity">Philosophy</button>
+            <button onClick={() => scrollTo('contact')} className="text-2xl font-serif tracking-widest uppercase hover:opacity-60 transition-opacity">Contact</button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="relative h-[100dvh] w-full flex items-center justify-center overflow-hidden">
+      <div className="absolute inset-0 z-0">
+        <img src={heroBg} alt="Luxury Estate" className="w-full h-full object-cover origin-center animate-[slowZoom_25s_ease-in-out_infinite_alternate]" />
+        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+      </div>
+
+      <div className="relative z-10 text-center px-6 mt-16 w-full max-w-5xl mx-auto">
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="text-5xl md:text-7xl lg:text-8xl text-white font-serif tracking-tight leading-[1.1] mb-6"
+        >
+          Curating the <br className="hidden md:block"/> <span className="italic font-light text-white/90">Extraordinary</span>.
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.6 }}
+          className="text-white/80 text-lg md:text-xl font-light tracking-wide max-w-2xl mx-auto mb-16 md:mb-24"
+        >
+          Exclusive estates and unparalleled white-glove service for the world's most discerning clientele.
+        </motion.p>
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 1 }}
+        className="absolute bottom-0 left-0 w-full px-6 translate-y-1/2 z-20"
+      >
+        <div className="bg-white max-w-5xl mx-auto flex flex-col md:flex-row shadow-2xl items-end">
+          <div className="flex-1 w-full p-6 md:p-8 border-b md:border-b-0 md:border-r border-gray-100 group">
+            <label className="text-[10px] uppercase tracking-widest text-gray-400 mb-3 block font-semibold transition-colors group-focus-within:text-primary">Location</label>
+            <div className="relative flex items-center">
+              <MapPin className="absolute left-0 w-4 h-4 text-gray-400 transition-colors group-focus-within:text-primary" />
+              <input type="text" placeholder="City or Neighborhood" className="w-full bg-transparent pl-8 py-1 text-primary text-lg md:text-xl font-serif outline-none placeholder:text-gray-300" />
+            </div>
+          </div>
+          <div className="flex-1 w-full p-6 md:p-8 border-b md:border-b-0 md:border-r border-gray-100 group">
+             <label className="text-[10px] uppercase tracking-widest text-gray-400 mb-3 block font-semibold transition-colors group-focus-within:text-primary">Property Style</label>
+             <select className="w-full bg-transparent py-1 text-primary text-lg md:text-xl font-serif outline-none appearance-none cursor-pointer">
+               <option>All Styles</option>
+               <option>Historic Estate</option>
+               <option>Modern Villa</option>
+               <option>Penthouse</option>
+             </select>
+          </div>
+          <div className="flex-1 w-full p-6 md:p-8 border-b md:border-b-0 md:border-r border-gray-100 group">
+             <label className="text-[10px] uppercase tracking-widest text-gray-400 mb-3 block font-semibold transition-colors group-focus-within:text-primary">Min Price</label>
+             <select className="w-full bg-transparent py-1 text-primary text-lg md:text-xl font-serif outline-none appearance-none cursor-pointer">
+               <option>No Minimum</option>
+               <option>$10,000,000</option>
+               <option>$20,000,000</option>
+               <option>$50,000,000</option>
+             </select>
+          </div>
+          <button className="bg-primary text-white p-6 md:px-14 md:py-[4.2rem] hover:bg-primary/90 transition-colors flex items-center justify-center h-full group w-full md:w-auto">
+             <Search className="w-5 h-5 md:mr-0 mr-3 group-hover:scale-110 transition-transform" />
+             <span className="text-xs tracking-widest uppercase font-medium md:hidden">Search Properties</span>
+          </button>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+const listings = [
+  { id: 1, title: "The Belvedere Estate", location: "Beverly Hills, California", price: "$24,500,000", beds: 7, baths: 9, image: listing1 },
+  { id: 2, title: "Skyline Penthouse", location: "Manhattan, New York", price: "$18,250,000", beds: 4, baths: 5, image: listing2 },
+  { id: 3, title: "Villa Azure", location: "Amalfi Coast, Italy", price: "$32,000,000", beds: 6, baths: 8, image: listing3 }
+];
+
+function FeaturedListings() {
+  return (
+    <section id="portfolio" className="py-32 pt-48 md:py-48 px-6 bg-background">
+      <div className="max-w-7xl mx-auto">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeUp}
+          className="flex flex-col md:flex-row md:items-end justify-between mb-16"
+        >
+          <div>
+            <h2 className="text-[10px] font-semibold tracking-[0.2em] uppercase text-gray-400 mb-4">Exclusive Portfolio</h2>
+            <h3 className="text-4xl md:text-5xl font-serif text-primary tracking-tight">A Collection of Distinction</h3>
+          </div>
+          <button className="text-xs tracking-[0.2em] uppercase font-medium flex items-center group mt-8 md:mt-0 text-primary">
+            View All Properties <ArrowRight className="w-4 h-4 ml-3 group-hover:translate-x-2 transition-transform duration-300" />
+          </button>
+        </motion.div>
+
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-12"
+        >
+          {listings.map(listing => (
+            <motion.div key={listing.id} variants={fadeUp} className="group cursor-pointer">
+              <div className="relative aspect-[4/5] overflow-hidden mb-6 bg-gray-100">
+                <img src={listing.image} alt={listing.title} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-500" />
+              </div>
+              <div className="flex justify-between items-start mb-3">
+                <h4 className="text-2xl font-serif text-primary pr-4">{listing.title}</h4>
+                <span className="text-lg font-medium text-primary whitespace-nowrap">{listing.price}</span>
+              </div>
+              <p className="text-gray-500 text-sm mb-6">{listing.location}</p>
+              <div className="flex items-center text-xs tracking-widest uppercase text-gray-400 space-x-6 border-t border-gray-200 pt-4">
+                <div className="flex items-center"><Bed className="w-3 h-3 mr-2 opacity-70" /> {listing.beds} Beds</div>
+                <div className="flex items-center"><Bath className="w-3 h-3 mr-2 opacity-70" /> {listing.baths} Baths</div>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function Philosophy() {
+  return (
+    <section id="philosophy" className="py-32 md:py-48 px-6 bg-primary text-primary-foreground text-center">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={fadeUp}
+        className="max-w-4xl mx-auto"
+      >
+        <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.2] italic mb-12 text-white/90">
+          "True luxury is found in the details—discreetly managed, flawlessly executed, and deeply personal."
+        </h2>
+        <div className="flex flex-col items-center">
+          <div className="w-12 h-[1px] bg-white/30 mb-8"></div>
+          <p className="text-xs tracking-[0.2em] uppercase text-white/60 font-semibold">The Meridian Standard</p>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+function Testimonials() {
+  return (
+    <section className="py-32 md:py-40 px-6 bg-secondary">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-16 lg:gap-24">
+        <div className="md:w-1/3 flex flex-col justify-center">
+          <motion.h2
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            className="text-[10px] font-semibold tracking-[0.2em] uppercase text-gray-400 mb-4"
+          >
+            Client Endorsements
+          </motion.h2>
+          <motion.h3
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            className="text-4xl md:text-5xl font-serif text-primary mb-6 tracking-tight"
+          >
+            Trusted by the Elite
+          </motion.h3>
+          <motion.p
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            className="text-gray-500 leading-relaxed text-sm md:text-base"
+          >
+            Our clients demand perfection. We deliver legacy. Hear from those who have experienced the Meridian difference.
+          </motion.p>
+        </div>
+        <div className="md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="bg-white p-10 lg:p-12 shadow-sm relative group hover:shadow-md transition-shadow">
+            <div className="text-6xl font-serif text-gray-100 absolute top-4 left-6 group-hover:text-gray-200 transition-colors">"</div>
+            <p className="text-gray-600 relative z-10 italic mb-8 leading-relaxed text-lg">
+              Meridian Properties operates with a level of discretion and mastery that is simply unmatched. They didn't just find us a home; they secured a legacy.
+            </p>
+            <p className="text-[10px] tracking-[0.2em] uppercase font-semibold text-primary">— Alexander W.</p>
+          </motion.div>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="bg-white p-10 lg:p-12 shadow-sm relative group hover:shadow-md transition-shadow mt-0 md:mt-12">
+            <div className="text-6xl font-serif text-gray-100 absolute top-4 left-6 group-hover:text-gray-200 transition-colors">"</div>
+            <p className="text-gray-600 relative z-10 italic mb-8 leading-relaxed text-lg">
+              The gold standard of real estate. Their global network and private access to off-market estates made the impossible, seamless.
+            </p>
+            <p className="text-[10px] tracking-[0.2em] uppercase font-semibold text-primary">— Victoria H.</p>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  const [sent, setSent] = useState(false);
+
+  return (
+    <section id="contact" className="py-32 md:py-48 px-6 bg-background">
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-20">
+        <div className="lg:w-5/12">
+          <motion.h2 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-[10px] font-semibold tracking-[0.2em] uppercase text-gray-400 mb-4">
+            Connect
+          </motion.h2>
+          <motion.h3 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-4xl md:text-5xl font-serif text-primary mb-8 tracking-tight">
+            Initiate a Conversation
+          </motion.h3>
+          <motion.p initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-gray-500 text-lg mb-12 leading-relaxed">
+            Whether acquiring or divesting a luxury asset, allow our principals to provide a confidential consultation tailored to your unique requirements.
+          </motion.p>
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="space-y-6 text-sm text-gray-500">
+            <div className="flex flex-col">
+              <span className="text-[10px] tracking-[0.2em] uppercase font-semibold text-gray-400 mb-1">Private Office</span>
+              <span className="text-primary font-medium">+1 (800) 555-0199</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[10px] tracking-[0.2em] uppercase font-semibold text-gray-400 mb-1">Email</span>
+              <span className="text-primary font-medium">inquiries@meridianestates.com</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[10px] tracking-[0.2em] uppercase font-semibold text-gray-400 mb-1">Headquarters</span>
+              <span className="text-primary font-medium">450 Park Avenue, New York, NY</span>
+            </div>
+          </motion.div>
+        </div>
+        
+        <div className="lg:w-7/12">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
+            {sent ? (
+              <div className="h-full flex flex-col items-center justify-center p-16 bg-secondary/50 text-center animate-in fade-in zoom-in duration-500">
+                 <h4 className="text-3xl font-serif text-primary mb-4">Inquiry Received</h4>
+                 <p className="text-gray-500">A principal will be in touch with you shortly to begin our conversation.</p>
+              </div>
+            ) : (
+              <form className="space-y-10" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                  <div className="relative group">
+                    <input type="text" id="firstName" required className="peer w-full bg-transparent border-b border-gray-300 py-3 px-0 text-primary placeholder-transparent focus:outline-none focus:border-primary transition-colors font-medium" placeholder="First Name" />
+                    <label htmlFor="firstName" className="absolute left-0 -top-4 text-xs text-gray-400 transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-sm peer-focus:-top-4 peer-focus:text-xs peer-focus:text-primary cursor-text">First Name</label>
+                  </div>
+                  <div className="relative group">
+                    <input type="text" id="lastName" required className="peer w-full bg-transparent border-b border-gray-300 py-3 px-0 text-primary placeholder-transparent focus:outline-none focus:border-primary transition-colors font-medium" placeholder="Last Name" />
+                    <label htmlFor="lastName" className="absolute left-0 -top-4 text-xs text-gray-400 transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-sm peer-focus:-top-4 peer-focus:text-xs peer-focus:text-primary cursor-text">Last Name</label>
+                  </div>
+                </div>
+                <div className="relative group">
+                  <input type="email" id="email" required className="peer w-full bg-transparent border-b border-gray-300 py-3 px-0 text-primary placeholder-transparent focus:outline-none focus:border-primary transition-colors font-medium" placeholder="Email Address" />
+                  <label htmlFor="email" className="absolute left-0 -top-4 text-xs text-gray-400 transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-sm peer-focus:-top-4 peer-focus:text-xs peer-focus:text-primary cursor-text">Email Address</label>
+                </div>
+                <div className="relative group">
+                  <input type="tel" id="phone" className="peer w-full bg-transparent border-b border-gray-300 py-3 px-0 text-primary placeholder-transparent focus:outline-none focus:border-primary transition-colors font-medium" placeholder="Phone Number (Optional)" />
+                  <label htmlFor="phone" className="absolute left-0 -top-4 text-xs text-gray-400 transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-sm peer-focus:-top-4 peer-focus:text-xs peer-focus:text-primary cursor-text">Phone Number (Optional)</label>
+                </div>
+                <div className="relative group">
+                  <textarea id="message" required rows={4} className="peer w-full bg-transparent border-b border-gray-300 py-3 px-0 text-primary placeholder-transparent focus:outline-none focus:border-primary transition-colors resize-none font-medium" placeholder="How may we assist you?"></textarea>
+                  <label htmlFor="message" className="absolute left-0 -top-4 text-xs text-gray-400 transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-sm peer-focus:-top-4 peer-focus:text-xs peer-focus:text-primary cursor-text">How may we assist you?</label>
+                </div>
+                <button type="submit" className="bg-primary text-white px-12 py-5 tracking-[0.2em] uppercase text-xs font-semibold hover:bg-primary/90 transition-colors w-full md:w-auto">
+                  Request Consultation
+                </button>
+              </form>
+            )}
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="bg-primary text-white py-16 px-6">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 border-t border-white/10 pt-16">
+        <div className="font-serif text-2xl tracking-widest uppercase text-center md:text-left">
+          Meridian<span className="italic text-xl ml-1 text-white/70">Properties</span>
+        </div>
+        <div className="text-[10px] tracking-[0.2em] text-white/50 uppercase font-semibold">
+          Discretion. Excellence. Heritage.
+        </div>
+        <div className="text-xs text-white/40 tracking-wider">
+          © {new Date().getFullYear()} Meridian Properties. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function Home() {
+  return (
+    <main className="min-h-screen font-sans bg-background text-primary selection:bg-primary/20 selection:text-primary overflow-x-hidden">
+      <Navbar />
+      <Hero />
+      <FeaturedListings />
+      <Philosophy />
+      <Testimonials />
+      <Contact />
+      <Footer />
+    </main>
+  );
+}

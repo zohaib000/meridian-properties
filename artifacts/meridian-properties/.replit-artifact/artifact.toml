@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Meridian Properties"
+version = "1.0.0"
+id = "artifacts/meridian-properties"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19671
+
+[services.development]
+run = "pnpm --filter @workspace/meridian-properties run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/meridian-properties", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/meridian-properties/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19671"
+BASE_PATH = "/"
