@@ -132,6 +132,19 @@ function PropertyDetail({ id }: { id: string }) {
           </div>
         </div>
       </div>
+
+      {/* Footer */}
+      <footer className="bg-stone-900 text-stone-400 py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 bg-amber-600 rounded-sm flex items-center justify-center">
+              <span className="text-white font-bold text-xs">M</span>
+            </div>
+            <span className="text-stone-300 font-semibold text-sm">Meridian Properties</span>
+          </div>
+          <p className="text-xs">© {new Date().getFullYear()} Meridian Properties. All rights reserved.</p>
+        </div>
+      </footer>
     </div>
   );
 }
