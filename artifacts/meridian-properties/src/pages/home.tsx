@@ -43,6 +43,7 @@ function Navbar() {
           <div className="hidden md:flex space-x-10 text-xs tracking-[0.2em] uppercase font-medium">
             <button onClick={() => scrollTo('portfolio')} className="hover:opacity-60 transition-opacity">Portfolio</button>
             <button onClick={() => scrollTo('philosophy')} className="hover:opacity-60 transition-opacity">Philosophy</button>
+            <button onClick={() => scrollTo('testimonials')} className="hover:opacity-60 transition-opacity">Testimonials</button>
             <button onClick={() => scrollTo('contact')} className="hover:opacity-60 transition-opacity">Contact</button>
           </div>
           <button className="md:hidden" onClick={() => setMobileMenuOpen(true)}>
@@ -65,6 +66,7 @@ function Navbar() {
             </button>
             <button onClick={() => scrollTo('portfolio')} className="text-2xl font-serif tracking-widest uppercase hover:opacity-60 transition-opacity">Portfolio</button>
             <button onClick={() => scrollTo('philosophy')} className="text-2xl font-serif tracking-widest uppercase hover:opacity-60 transition-opacity">Philosophy</button>
+            <button onClick={() => scrollTo('testimonials')} className="text-2xl font-serif tracking-widest uppercase hover:opacity-60 transition-opacity">Testimonials</button>
             <button onClick={() => scrollTo('contact')} className="text-2xl font-serif tracking-widest uppercase hover:opacity-60 transition-opacity">Contact</button>
           </motion.div>
         )}
@@ -339,7 +341,7 @@ function Founder() {
 
 function Testimonials() {
   return (
-    <section className="py-32 md:py-48 px-6 bg-secondary">
+    <section id="testimonials" className="py-32 md:py-48 px-6 bg-secondary">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row gap-16 lg:gap-24 mb-20">
           <div className="md:w-1/3 flex flex-col justify-center">
@@ -544,6 +546,7 @@ function Footer() {
             <ul className="space-y-4">
               <li><button onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })} className="text-white/60 hover:text-white transition-colors text-sm">Portfolio</button></li>
               <li><button onClick={() => document.getElementById('philosophy')?.scrollIntoView({ behavior: 'smooth' })} className="text-white/60 hover:text-white transition-colors text-sm">Philosophy</button></li>
+              <li><button onClick={() => document.getElementById('testimonials')?.scrollIntoView({ behavior: 'smooth' })} className="text-white/60 hover:text-white transition-colors text-sm">Testimonials</button></li>
               <li><button onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })} className="text-white/60 hover:text-white transition-colors text-sm">Contact</button></li>
               <li><a href="/properties" className="text-white/60 hover:text-white transition-colors text-sm">Properties</a></li>
             </ul>
