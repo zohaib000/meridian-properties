@@ -63,8 +63,8 @@ jobs:
             ${{ inputs.task_description }}
 
             Instructions:
-            - First, intelligently identify which files represent the actual user-facing project/application being worked on. Ignore platform scaffolding, boilerplate, build tools, node_modules, .platform/, .agents/, artifacts/mockup-sandbox/, and any framework configuration files that are not part of the actual application.
-            - Focus your changes ONLY on the real application files — typically the main src/ folder, HTML/CSS/JS files, or the primary framework entry points that serve the actual user-facing content.
+            - First, identify the actual user-facing project folder. Look inside the artifacts/ directory for a folder that is NOT named mockup-sandbox, api-server, portfolio, or quickpost — that folder contains the real application. For example if you see artifacts/meridian-properties/, artifacts/dark-matter-coffee/, or similar, that is the target project. Ignore artifacts/mockup-sandbox/, artifacts/api-server/, .platform/, .agents/, and all root-level platform config files.
+            - Focus ALL your changes ONLY inside that identified project folder. Do not touch any other folders.
             - Analyse the existing codebase and follow its conventions.
             - Make all necessary code changes to implement the task completely.
             - Do NOT modify test configuration or CI workflows.
