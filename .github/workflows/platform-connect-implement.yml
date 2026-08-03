@@ -75,6 +75,7 @@ jobs:
             - Do NOT modify test configuration or CI workflows.
             - Do NOT create temporary debug, log, or output files (e.g. output.txt, debug-test.txt) in the repository. If you need to run commands to verify your work, do not redirect their output into files that get committed.
             - Do NOT modify or delete any .platform/, .agents/, or .github/ directories.
+            - Make ONLY the specific changes requested in the task description. Do NOT redesign, restyle, or modify any UI components, layouts, colors, fonts, or designs that are not directly related to the stated task. If the fix requires touching a file, change only the minimum necessary lines — do not rewrite entire files.
             - Commit your changes with a clear, conventional commit message.
 
       - name: Push branch
