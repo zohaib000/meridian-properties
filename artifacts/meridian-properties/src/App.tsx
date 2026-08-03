@@ -4,7 +4,7 @@ import { properties } from "./data/properties";
 
 // ─── Property Detail Page ────────────────────────────────────────────────────
 function PropertyDetail({ id }: { id: string }) {
-  const property = properties.find((p) => p.id === id);
+  const property = properties.find((p) => p.id === parseInt(id));
 
   if (!property) {
     return (
