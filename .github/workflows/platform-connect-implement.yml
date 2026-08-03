@@ -23,6 +23,11 @@ on:
         description: "Branch name to create and push"
         required: true
         type: string
+      auto_merge:
+        description: "Whether to auto-merge the PR after creation"
+        required: false
+        default: "false"
+        type: string
 
 jobs:
   implement:
@@ -95,6 +100,14 @@ jobs:
         run: |
           PR_URL=$(gh pr create --title "[Platform Connect] ${{ inputs.task_title }}" --body "$PR_BODY" --base "${{ github.event.repository.default_branch }}" --head "${{ inputs.branch_name }}")
           echo "pr_url=${PR_URL}" >> "$GITHUB_OUTPUT"
+
+      - name: Auto-merge Pull Request
+        if: steps.pr.outputs.pr_url != '' && inputs.auto_merge == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PR_NUMBER=$(echo "${{ steps.pr.outputs.pr_url }}" | grep -o '[0-9]*$')
+          gh pr merge $PR_NUMBER --squash --delete-branch || true
 
       - name: Notify callback
         if: steps.pr.outputs.pr_url != ''
