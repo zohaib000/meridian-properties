@@ -134,15 +134,51 @@ function PropertyDetail({ id }: { id: string }) {
       </div>
 
       {/* Footer */}
-      <footer className="bg-stone-900 text-stone-400 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-amber-600 rounded-sm flex items-center justify-center">
-              <span className="text-white font-bold text-xs">M</span>
+      <footer className="bg-stone-900 text-stone-400">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+            <div className="lg:col-span-2">
+              <div className="flex items-center gap-2 mb-5">
+                <div className="w-8 h-8 bg-amber-600 rounded-sm flex items-center justify-center">
+                  <span className="text-white font-bold text-sm">M</span>
+                </div>
+                <span className="text-stone-200 font-bold text-xl">Meridian Properties</span>
+              </div>
+              <p className="text-stone-400 text-sm leading-relaxed max-w-md mb-4">
+                Your trusted partner in finding the perfect property. Experience excellence in real estate with personalized service and expert guidance.
+              </p>
+              <div className="text-xs text-stone-500 uppercase tracking-wider">
+                Premium Real Estate Solutions
+              </div>
             </div>
-            <span className="text-stone-300 font-semibold text-sm">Meridian Properties</span>
+            
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-widest text-stone-300 mb-5">Quick Links</h4>
+              <ul className="space-y-3">
+                <li><Link to="/" className="text-stone-400 hover:text-amber-500 transition-colors text-sm">Home</Link></li>
+                <li><Link to="/properties" className="text-stone-400 hover:text-amber-500 transition-colors text-sm">All Properties</Link></li>
+                <li><a href="/#about" className="text-stone-400 hover:text-amber-500 transition-colors text-sm">About Us</a></li>
+                <li><a href="/#contact" className="text-stone-400 hover:text-amber-500 transition-colors text-sm">Contact</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-widest text-stone-300 mb-5">Contact Info</h4>
+              <ul className="space-y-3 text-sm">
+                <li className="text-stone-400">123 Real Estate Blvd<br />City, State 12345</li>
+                <li><a href="tel:+1234567890" className="text-stone-400 hover:text-amber-500 transition-colors">+1 (234) 567-890</a></li>
+                <li><a href="mailto:info@meridianproperties.com" className="text-stone-400 hover:text-amber-500 transition-colors break-all">info@meridianproperties.com</a></li>
+              </ul>
+            </div>
           </div>
-          <p className="text-xs">© {new Date().getFullYear()} Meridian Properties. All rights reserved.</p>
+          
+          <div className="border-t border-stone-800 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p className="text-xs text-stone-500">© {new Date().getFullYear()} Meridian Properties. All rights reserved.</p>
+            <div className="flex gap-6 text-xs text-stone-500">
+              <a href="#" className="hover:text-stone-400 transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-stone-400 transition-colors">Terms of Service</a>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
@@ -504,15 +540,51 @@ function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-stone-900 text-stone-400 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-amber-600 rounded-sm flex items-center justify-center">
-              <span className="text-white font-bold text-xs">M</span>
+      <footer className="bg-stone-900 text-stone-400">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+            <div className="lg:col-span-2">
+              <div className="flex items-center gap-2 mb-5">
+                <div className="w-8 h-8 bg-amber-600 rounded-sm flex items-center justify-center">
+                  <span className="text-white font-bold text-sm">M</span>
+                </div>
+                <span className="text-stone-200 font-bold text-xl">Meridian Properties</span>
+              </div>
+              <p className="text-stone-400 text-sm leading-relaxed max-w-md mb-4">
+                Your trusted partner in finding the perfect property. Experience excellence in real estate with personalized service and expert guidance.
+              </p>
+              <div className="text-xs text-stone-500 uppercase tracking-wider">
+                Premium Real Estate Solutions
+              </div>
             </div>
-            <span className="text-stone-300 font-semibold text-sm">Meridian Properties</span>
+            
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-widest text-stone-300 mb-5">Quick Links</h4>
+              <ul className="space-y-3">
+                <li><a href="#featured" className="text-stone-400 hover:text-amber-500 transition-colors text-sm">Properties</a></li>
+                <li><a href="#about" className="text-stone-400 hover:text-amber-500 transition-colors text-sm">About Us</a></li>
+                <li><a href="#contact" className="text-stone-400 hover:text-amber-500 transition-colors text-sm">Contact</a></li>
+                <li><Link to="/properties" className="text-stone-400 hover:text-amber-500 transition-colors text-sm">Browse All</Link></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-widest text-stone-300 mb-5">Contact Info</h4>
+              <ul className="space-y-3 text-sm">
+                <li className="text-stone-400">123 Real Estate Blvd<br />City, State 12345</li>
+                <li><a href="tel:+1234567890" className="text-stone-400 hover:text-amber-500 transition-colors">+1 (234) 567-890</a></li>
+                <li><a href="mailto:info@meridianproperties.com" className="text-stone-400 hover:text-amber-500 transition-colors break-all">info@meridianproperties.com</a></li>
+              </ul>
+            </div>
           </div>
-          <p className="text-xs">© {new Date().getFullYear()} Meridian Properties. All rights reserved.</p>
+          
+          <div className="border-t border-stone-800 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p className="text-xs text-stone-500">© {new Date().getFullYear()} Meridian Properties. All rights reserved.</p>
+            <div className="flex gap-6 text-xs text-stone-500">
+              <a href="#" className="hover:text-stone-400 transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-stone-400 transition-colors">Terms of Service</a>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
