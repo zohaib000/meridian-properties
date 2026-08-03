@@ -75,8 +75,8 @@ function Navbar() {
 
 function Hero() {
   return (
-    <section className="relative h-[100dvh] w-full flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 z-0">
+    <section className="relative h-[100dvh] w-full flex items-center justify-center">
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <img src={heroBg} alt="Luxury Estate" className="w-full h-full object-cover origin-center animate-[slowZoom_25s_ease-in-out_infinite_alternate]" />
         <div className="absolute inset-0 bg-black/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
