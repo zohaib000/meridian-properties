@@ -80,44 +80,104 @@ function Hero() {
     <section className="relative h-[100dvh] w-full flex items-center justify-center">
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img src={heroBg} alt="Luxury Estate" className="w-full h-full object-cover origin-center animate-[slowZoom_25s_ease-in-out_infinite_alternate]" />
-        <div className="absolute inset-0 bg-black/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-br from-black/50 via-black/40 to-black/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/20" />
       </div>
 
-      <div className="relative z-10 text-center px-6 mt-16 w-full max-w-5xl mx-auto">
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="text-5xl md:text-7xl lg:text-8xl text-white font-serif tracking-tight leading-[1.1] mb-6"
+      <div className="relative z-10 text-center px-6 mt-8 w-full max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="inline-block mb-8"
         >
-          Curating the <br className="hidden md:block"/> <span className="italic font-light text-white/90">Extraordinary</span>.
+          <div className="inline-flex items-center gap-3 px-6 py-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-full">
+            <div className="w-2 h-2 bg-amber-400 rounded-full animate-pulse" />
+            <span className="text-[10px] md:text-xs tracking-[0.3em] uppercase text-white/90 font-semibold">Ultra-Luxury Real Estate</span>
+          </div>
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="text-5xl md:text-7xl lg:text-[6.5rem] text-white font-serif tracking-tight leading-[1.05] mb-8"
+        >
+          Curating the <br className="hidden md:block"/> 
+          <span className="relative inline-block">
+            <span className="italic font-light bg-gradient-to-r from-white via-white/95 to-white/90 bg-clip-text text-transparent">Extraordinary</span>
+            <motion.div 
+              initial={{ width: 0 }}
+              animate={{ width: "100%" }}
+              transition={{ duration: 0.8, delay: 1.5, ease: "easeInOut" }}
+              className="absolute -bottom-2 left-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent"
+            />
+          </span>
+          .
         </motion.h1>
+
         <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.6 }}
-          className="text-white/80 text-lg md:text-xl font-light tracking-wide max-w-2xl mx-auto mb-16 md:mb-24"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.7 }}
+          className="text-white/85 text-lg md:text-2xl font-light tracking-wide max-w-3xl mx-auto mb-20 md:mb-28 leading-relaxed"
         >
           Exclusive estates and unparalleled white-glove service for the world's most discerning clientele.
         </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1.1 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-6"
+        >
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <button 
+              onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
+              className="group relative px-10 py-5 bg-white text-primary font-semibold text-sm tracking-[0.15em] uppercase overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-white/20"
+            >
+              <span className="relative z-10 flex items-center gap-3">
+                Explore Portfolio
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </span>
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
+            </button>
+          </motion.div>
+          
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <button 
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+              className="group px-10 py-5 bg-transparent text-white font-semibold text-sm tracking-[0.15em] uppercase border-2 border-white/30 backdrop-blur-sm hover:bg-white/10 hover:border-white/50 transition-all duration-300"
+            >
+              <span className="flex items-center gap-3">
+                Schedule Consultation
+              </span>
+            </button>
+          </motion.div>
+        </motion.div>
       </div>
 
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 1 }}
-        className="absolute bottom-0 left-0 w-full px-6 translate-y-1/2 z-20"
+        transition={{ duration: 0.8, delay: 1.3 }}
+        className="absolute bottom-0 left-0 w-full px-4 md:px-6 translate-y-1/2 z-20"
       >
-        <div className="bg-white max-w-5xl mx-auto flex flex-col md:flex-row shadow-2xl items-end">
-          <div className="flex-1 w-full p-6 md:p-8 border-b md:border-b-0 md:border-r border-gray-100 group">
+        <div className="bg-white/95 backdrop-blur-md max-w-6xl mx-auto flex flex-col md:flex-row shadow-2xl items-end border border-gray-100/50 overflow-hidden">
+          <div className="flex-1 w-full p-6 md:p-8 border-b md:border-b-0 md:border-r border-gray-100 group hover:bg-gray-50/50 transition-colors">
             <label className="text-[10px] uppercase tracking-widest text-gray-400 mb-3 block font-semibold transition-colors group-focus-within:text-primary">Location</label>
             <div className="relative flex items-center">
               <MapPin className="absolute left-0 w-4 h-4 text-gray-400 transition-colors group-focus-within:text-primary" />
               <input type="text" placeholder="City or Neighborhood" className="w-full bg-transparent pl-8 py-1 text-primary text-lg md:text-xl font-serif outline-none placeholder:text-gray-300" />
             </div>
           </div>
-          <div className="flex-1 w-full p-6 md:p-8 border-b md:border-b-0 md:border-r border-gray-100 group">
+          <div className="flex-1 w-full p-6 md:p-8 border-b md:border-b-0 md:border-r border-gray-100 group hover:bg-gray-50/50 transition-colors">
              <label className="text-[10px] uppercase tracking-widest text-gray-400 mb-3 block font-semibold transition-colors group-focus-within:text-primary">Property Style</label>
              <select className="w-full bg-transparent py-1 text-primary text-lg md:text-xl font-serif outline-none appearance-none cursor-pointer">
                <option>All Styles</option>
@@ -126,7 +186,7 @@ function Hero() {
                <option>Penthouse</option>
              </select>
           </div>
-          <div className="flex-1 w-full p-6 md:p-8 border-b md:border-b-0 md:border-r border-gray-100 group">
+          <div className="flex-1 w-full p-6 md:p-8 border-b md:border-b-0 md:border-r border-gray-100 group hover:bg-gray-50/50 transition-colors">
              <label className="text-[10px] uppercase tracking-widest text-gray-400 mb-3 block font-semibold transition-colors group-focus-within:text-primary">Min Price</label>
              <select className="w-full bg-transparent py-1 text-primary text-lg md:text-xl font-serif outline-none appearance-none cursor-pointer">
                <option>No Minimum</option>
@@ -135,8 +195,8 @@ function Hero() {
                <option>$50,000,000</option>
              </select>
           </div>
-          <a href="/properties" className="bg-primary text-white p-6 md:px-14 md:py-[4.2rem] hover:bg-primary/90 transition-colors flex items-center justify-center h-full group w-full md:w-auto">
-             <Search className="w-5 h-5 md:mr-0 mr-3 group-hover:scale-110 transition-transform" />
+          <a href="/properties" className="bg-primary text-white p-6 md:px-14 md:py-[4.2rem] hover:bg-primary/90 transition-all duration-300 flex items-center justify-center h-full group w-full md:w-auto hover:shadow-lg">
+             <Search className="w-5 h-5 md:mr-0 mr-3 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-300" />
              <span className="text-xs tracking-widest uppercase font-medium md:hidden">Search Properties</span>
           </a>
         </div>
