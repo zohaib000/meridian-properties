@@ -472,16 +472,49 @@ function Contact() {
 
 function Footer() {
   return (
-    <footer className="bg-primary text-white py-16 px-6">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 border-t border-white/10 pt-16">
-        <div className="font-serif text-2xl tracking-widest uppercase text-center md:text-left">
-          Meridian<span className="italic text-xl ml-1 text-white/70">Properties</span>
+    <footer className="bg-primary text-white">
+      <div className="max-w-7xl mx-auto px-6 py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          <div className="lg:col-span-2">
+            <div className="font-serif text-3xl tracking-widest uppercase mb-6">
+              Meridian<span className="italic text-2xl ml-1 text-white/70">Properties</span>
+            </div>
+            <p className="text-white/60 text-sm leading-relaxed max-w-md mb-6">
+              Curating extraordinary estates and delivering unparalleled white-glove service for the world's most discerning clientele.
+            </p>
+            <div className="text-[10px] tracking-[0.2em] text-white/50 uppercase font-semibold">
+              Discretion. Excellence. Heritage.
+            </div>
+          </div>
+          
+          <div>
+            <h4 className="text-xs tracking-[0.2em] uppercase font-semibold text-white mb-6">Quick Links</h4>
+            <ul className="space-y-4">
+              <li><button onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })} className="text-white/60 hover:text-white transition-colors text-sm">Portfolio</button></li>
+              <li><button onClick={() => document.getElementById('philosophy')?.scrollIntoView({ behavior: 'smooth' })} className="text-white/60 hover:text-white transition-colors text-sm">Philosophy</button></li>
+              <li><button onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })} className="text-white/60 hover:text-white transition-colors text-sm">Contact</button></li>
+              <li><a href="/properties" className="text-white/60 hover:text-white transition-colors text-sm">Properties</a></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 className="text-xs tracking-[0.2em] uppercase font-semibold text-white mb-6">Contact</h4>
+            <ul className="space-y-4 text-sm">
+              <li className="text-white/60">450 Park Avenue<br />New York, NY</li>
+              <li><a href="tel:+18005550199" className="text-white/60 hover:text-white transition-colors">+1 (800) 555-0199</a></li>
+              <li><a href="mailto:inquiries@meridianestates.com" className="text-white/60 hover:text-white transition-colors break-all">inquiries@meridianestates.com</a></li>
+            </ul>
+          </div>
         </div>
-        <div className="text-[10px] tracking-[0.2em] text-white/50 uppercase font-semibold">
-          Discretion. Excellence. Heritage.
-        </div>
-        <div className="text-xs text-white/40 tracking-wider">
-          © {new Date().getFullYear()} Meridian Properties. All rights reserved.
+        
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="text-xs text-white/40">
+            © {new Date().getFullYear()} Meridian Properties. All rights reserved.
+          </div>
+          <div className="flex gap-8 text-xs text-white/40">
+            <button className="hover:text-white/60 transition-colors">Privacy Policy</button>
+            <button className="hover:text-white/60 transition-colors">Terms of Service</button>
+          </div>
         </div>
       </div>
     </footer>
