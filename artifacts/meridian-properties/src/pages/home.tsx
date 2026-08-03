@@ -285,6 +285,58 @@ function StarRating({ rating }: { rating: number }) {
   );
 }
 
+function Founder() {
+  return (
+    <section className="py-32 md:py-48 px-6 bg-background">
+      <div className="max-w-7xl mx-auto">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerContainer}
+          className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center"
+        >
+          <motion.div variants={fadeUp} className="lg:w-5/12">
+            <div className="relative aspect-[3/4] overflow-hidden bg-gray-100">
+              <img 
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=1000&fit=crop" 
+                alt="Jonathan Meridian" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </motion.div>
+          
+          <motion.div variants={fadeUp} className="lg:w-7/12">
+            <h2 className="text-[10px] font-semibold tracking-[0.2em] uppercase text-gray-400 mb-4">
+              Our Founder
+            </h2>
+            <h3 className="text-4xl md:text-5xl font-serif text-primary tracking-tight mb-6">
+              Jonathan Meridian
+            </h3>
+            <p className="text-sm tracking-[0.2em] uppercase text-gray-500 mb-8 font-medium">
+              Founder & Principal Broker
+            </p>
+            <div className="space-y-6 text-gray-600 leading-relaxed">
+              <p>
+                With over two decades of experience in luxury real estate, Jonathan Meridian has established himself as one of the most trusted advisors to ultra-high-net-worth individuals and families worldwide.
+              </p>
+              <p>
+                After graduating from Harvard Business School and spending his early career in private equity, Jonathan recognized an opportunity to elevate the standards of luxury real estate services. He founded Meridian Properties with a singular vision: to provide unparalleled discretion, expertise, and access to the world's most discerning clientele.
+              </p>
+              <p>
+                Under his leadership, Meridian Properties has facilitated over $4.2 billion in luxury transactions, serving Fortune 500 executives, entertainment icons, and international royalty. Jonathan's global network and commitment to excellence have made Meridian Properties the gold standard in ultra-luxury real estate.
+              </p>
+              <p className="text-sm italic text-gray-500 pt-4 border-t border-gray-200">
+                "True luxury isn't about ostentation—it's about understanding what matters most to each client and delivering beyond their expectations with absolute discretion."
+              </p>
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 function Testimonials() {
   return (
     <section className="py-32 md:py-48 px-6 bg-secondary">
@@ -528,6 +580,7 @@ export default function Home() {
       <Hero />
       <FeaturedListings />
       <Philosophy />
+      <Founder />
       <Testimonials />
       <Contact />
       <Footer />
