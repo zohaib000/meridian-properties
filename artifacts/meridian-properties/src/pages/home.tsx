@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, MapPin, Bed, Bath, ArrowRight, Menu, X } from 'lucide-react';
+import { Search, MapPin, Bed, Bath, ArrowRight, Menu, X, Star } from 'lucide-react';
 
 import heroBg from '@assets/generated_images/hero-estate.jpg';
 import listing1 from '@assets/generated_images/listing-1.jpg';
@@ -221,54 +221,174 @@ function Philosophy() {
   );
 }
 
+const testimonials = [
+  {
+    id: 1,
+    quote: "Meridian Properties operates with a level of discretion and mastery that is simply unmatched. They didn't just find us a home; they secured a legacy.",
+    author: "Alexander W.",
+    role: "Private Equity Executive",
+    rating: 5,
+    location: "Manhattan Penthouse"
+  },
+  {
+    id: 2,
+    quote: "The gold standard of real estate. Their global network and private access to off-market estates made the impossible, seamless.",
+    author: "Victoria H.",
+    role: "Tech Entrepreneur",
+    rating: 5,
+    location: "Beverly Hills Estate"
+  },
+  {
+    id: 3,
+    quote: "Exceptional attention to detail and unparalleled market knowledge. The team navigated our complex international purchase with grace and precision.",
+    author: "Dr. James L.",
+    role: "Medical Director",
+    rating: 5,
+    location: "Hamptons Waterfront"
+  },
+  {
+    id: 4,
+    quote: "A bespoke experience from start to finish. Meridian understood our family's unique needs and delivered beyond our highest expectations.",
+    author: "Caroline M.",
+    role: "Art Collector",
+    rating: 5,
+    location: "Aspen Mountain Retreat"
+  },
+  {
+    id: 5,
+    quote: "World-class professionalism and access to properties you won't find anywhere else. Their discretion and expertise are second to none.",
+    author: "Robert K.",
+    role: "Hedge Fund Manager",
+    rating: 5,
+    location: "Miami Beach Residence"
+  },
+  {
+    id: 6,
+    quote: "The caliber of service is extraordinary. Every detail was handled with the utmost care, making what could have been stressful, absolutely effortless.",
+    author: "Isabella R.",
+    role: "Fashion Executive",
+    rating: 5,
+    location: "Tribeca Loft"
+  }
+];
+
+function StarRating({ rating }: { rating: number }) {
+  return (
+    <div className="flex gap-1">
+      {[...Array(5)].map((_, i) => (
+        <Star
+          key={i}
+          className={`w-4 h-4 ${i < rating ? 'fill-amber-400 text-amber-400' : 'fill-gray-200 text-gray-200'}`}
+        />
+      ))}
+    </div>
+  );
+}
+
 function Testimonials() {
   return (
-    <section className="py-32 md:py-40 px-6 bg-secondary">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-16 lg:gap-24">
-        <div className="md:w-1/3 flex flex-col justify-center">
-          <motion.h2
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="text-[10px] font-semibold tracking-[0.2em] uppercase text-gray-400 mb-4"
-          >
-            Client Endorsements
-          </motion.h2>
-          <motion.h3
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="text-4xl md:text-5xl font-serif text-primary mb-6 tracking-tight"
-          >
-            Trusted by the Elite
-          </motion.h3>
-          <motion.p
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="text-gray-500 leading-relaxed text-sm md:text-base"
-          >
-            Our clients demand perfection. We deliver legacy. Hear from those who have experienced the Meridian difference.
-          </motion.p>
-        </div>
-        <div className="md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="bg-white p-10 lg:p-12 shadow-sm relative group hover:shadow-md transition-shadow">
-            <div className="text-6xl font-serif text-gray-100 absolute top-4 left-6 group-hover:text-gray-200 transition-colors">"</div>
-            <p className="text-gray-600 relative z-10 italic mb-8 leading-relaxed text-lg">
-              Meridian Properties operates with a level of discretion and mastery that is simply unmatched. They didn't just find us a home; they secured a legacy.
-            </p>
-            <p className="text-[10px] tracking-[0.2em] uppercase font-semibold text-primary">— Alexander W.</p>
-          </motion.div>
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="bg-white p-10 lg:p-12 shadow-sm relative group hover:shadow-md transition-shadow mt-0 md:mt-12">
-            <div className="text-6xl font-serif text-gray-100 absolute top-4 left-6 group-hover:text-gray-200 transition-colors">"</div>
-            <p className="text-gray-600 relative z-10 italic mb-8 leading-relaxed text-lg">
-              The gold standard of real estate. Their global network and private access to off-market estates made the impossible, seamless.
-            </p>
-            <p className="text-[10px] tracking-[0.2em] uppercase font-semibold text-primary">— Victoria H.</p>
-          </motion.div>
+    <section className="py-32 md:py-48 px-6 bg-secondary">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row gap-16 lg:gap-24 mb-20">
+          <div className="md:w-1/3 flex flex-col justify-center">
+            <motion.h2
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+              className="text-[10px] font-semibold tracking-[0.2em] uppercase text-gray-400 mb-4"
+            >
+              Client Endorsements
+            </motion.h2>
+            <motion.h3
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+              className="text-4xl md:text-5xl font-serif text-primary mb-6 tracking-tight"
+            >
+              Trusted by the Elite
+            </motion.h3>
+            <motion.p
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+              className="text-gray-500 leading-relaxed text-sm md:text-base mb-8"
+            >
+              Our clients demand perfection. We deliver legacy. Hear from those who have experienced the Meridian difference.
+            </motion.p>
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+              className="bg-white p-8 shadow-sm"
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className="text-5xl font-serif text-primary">5.0</div>
+                <div>
+                  <StarRating rating={5} />
+                  <p className="text-xs text-gray-400 mt-1 tracking-wider">Based on 127+ reviews</p>
+                </div>
+              </div>
+              <div className="space-y-2 pt-4 border-t border-gray-100">
+                <div className="flex items-center gap-3">
+                  <span className="text-[10px] tracking-widest uppercase text-gray-400 w-16">Service</span>
+                  <div className="flex-1 h-1.5 bg-gray-100 overflow-hidden">
+                    <div className="h-full bg-primary w-full"></div>
+                  </div>
+                  <span className="text-xs font-semibold text-primary">5.0</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-[10px] tracking-widest uppercase text-gray-400 w-16">Quality</span>
+                  <div className="flex-1 h-1.5 bg-gray-100 overflow-hidden">
+                    <div className="h-full bg-primary w-full"></div>
+                  </div>
+                  <span className="text-xs font-semibold text-primary">5.0</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-[10px] tracking-widest uppercase text-gray-400 w-16">Value</span>
+                  <div className="flex-1 h-1.5 bg-gray-100 overflow-hidden">
+                    <div className="h-full bg-primary w-[98%]"></div>
+                  </div>
+                  <span className="text-xs font-semibold text-primary">4.9</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+          <div className="md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+            {testimonials.map((testimonial, index) => (
+              <motion.div
+                key={testimonial.id}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-50px" }}
+                variants={fadeUp}
+                transition={{ delay: index * 0.1 }}
+                className={`bg-white p-8 lg:p-10 shadow-sm relative group hover:shadow-lg transition-all duration-500 ${index % 2 === 1 ? 'md:mt-12' : ''}`}
+              >
+                <div className="text-6xl font-serif text-gray-100 absolute top-4 left-6 group-hover:text-gray-200 transition-colors">"</div>
+                <div className="mb-4 relative z-10">
+                  <StarRating rating={testimonial.rating} />
+                </div>
+                <p className="text-gray-600 relative z-10 italic mb-6 leading-relaxed">
+                  {testimonial.quote}
+                </p>
+                <div className="relative z-10">
+                  <p className="text-[10px] tracking-[0.2em] uppercase font-semibold text-primary mb-1">
+                    — {testimonial.author}
+                  </p>
+                  <p className="text-[9px] tracking-[0.15em] uppercase text-gray-400">
+                    {testimonial.role}
+                  </p>
+                  <p className="text-[9px] tracking-[0.15em] uppercase text-gray-300 mt-1">
+                    {testimonial.location}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
