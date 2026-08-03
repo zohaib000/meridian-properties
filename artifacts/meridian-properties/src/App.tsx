@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, useParams } from "react-router-dom";
 import { properties } from "./data/properties";
 
 // ─── Property Detail Page ────────────────────────────────────────────────────
@@ -523,8 +523,6 @@ export default function App() {
 }
 
 function PropertyDetailWrapper() {
-  const { useParams } = require("react-router-dom");
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   const { id } = useParams<{ id: string }>();
   return <PropertyDetail id={id ?? ""} />;
 }
