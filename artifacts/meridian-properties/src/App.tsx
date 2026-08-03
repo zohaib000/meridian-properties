@@ -5,6 +5,7 @@ import NotFound from '@/pages/not-found';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 import Home from '@/pages/home';
 import Properties from '@/pages/properties';
+import PropertyDetail from '@/pages/property-detail';
 
 const queryClient = new QueryClient();
 
@@ -16,6 +17,7 @@ function App() {
           <Switch>
             <Route path="/" component={Home} />
             <Route path="/properties" component={Properties} />
+            <Route path="/properties/:id" component={PropertyDetail} />
             <Route component={NotFound} />
           </Switch>
         </WouterRouter>

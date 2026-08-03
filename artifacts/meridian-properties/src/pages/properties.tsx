@@ -285,51 +285,52 @@ export default function Properties() {
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"
             >
               {filteredProperties.map(property => (
-                <motion.div
-                  key={property.id}
-                  variants={fadeUp}
-                  className="group cursor-pointer"
-                >
-                  <div className="relative aspect-[4/5] overflow-hidden mb-6 bg-gray-100">
-                    <img
-                      src={property.image}
-                      alt={property.title}
-                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-500" />
-                    <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-3 py-1">
-                      <span className="text-[10px] tracking-widest uppercase text-primary font-semibold">
-                        {property.type}
+                <Link key={property.id} href={`/properties/${property.id}`}>
+                  <motion.div
+                    variants={fadeUp}
+                    className="group cursor-pointer"
+                  >
+                    <div className="relative aspect-[4/5] overflow-hidden mb-6 bg-gray-100">
+                      <img
+                        src={property.image}
+                        alt={property.title}
+                        className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-500" />
+                      <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-3 py-1">
+                        <span className="text-[10px] tracking-widest uppercase text-primary font-semibold">
+                          {property.type}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex justify-between items-start mb-3">
+                      <h4 className="text-2xl font-serif text-primary pr-4 group-hover:text-primary/80 transition-colors">
+                        {property.title}
+                      </h4>
+                      <span className="text-lg font-medium text-primary whitespace-nowrap">
+                        {property.priceFormatted}
                       </span>
                     </div>
-                  </div>
-                  <div className="flex justify-between items-start mb-3">
-                    <h4 className="text-2xl font-serif text-primary pr-4 group-hover:text-primary/80 transition-colors">
-                      {property.title}
-                    </h4>
-                    <span className="text-lg font-medium text-primary whitespace-nowrap">
-                      {property.priceFormatted}
-                    </span>
-                  </div>
-                  <div className="flex items-center text-sm text-gray-500 mb-4">
-                    <MapPin className="w-3 h-3 mr-1" />
-                    {property.location}
-                  </div>
-                  <p className="text-gray-600 text-sm mb-6 line-clamp-2">
-                    {property.description}
-                  </p>
-                  <div className="flex items-center text-xs tracking-widest uppercase text-gray-400 space-x-6 border-t border-gray-200 pt-4">
-                    <div className="flex items-center">
-                      <Bed className="w-3 h-3 mr-2 opacity-70" /> {property.beds} Beds
+                    <div className="flex items-center text-sm text-gray-500 mb-4">
+                      <MapPin className="w-3 h-3 mr-1" />
+                      {property.location}
                     </div>
-                    <div className="flex items-center">
-                      <Bath className="w-3 h-3 mr-2 opacity-70" /> {property.baths} Baths
+                    <p className="text-gray-600 text-sm mb-6 line-clamp-2">
+                      {property.description}
+                    </p>
+                    <div className="flex items-center text-xs tracking-widest uppercase text-gray-400 space-x-6 border-t border-gray-200 pt-4">
+                      <div className="flex items-center">
+                        <Bed className="w-3 h-3 mr-2 opacity-70" /> {property.beds} Beds
+                      </div>
+                      <div className="flex items-center">
+                        <Bath className="w-3 h-3 mr-2 opacity-70" /> {property.baths} Baths
+                      </div>
+                      <div className="flex items-center">
+                        <Home className="w-3 h-3 mr-2 opacity-70" /> {property.sqft.toLocaleString()} sqft
+                      </div>
                     </div>
-                    <div className="flex items-center">
-                      <Home className="w-3 h-3 mr-2 opacity-70" /> {property.sqft.toLocaleString()} sqft
-                    </div>
-                  </div>
-                </motion.div>
+                  </motion.div>
+                </Link>
               ))}
             </motion.div>
           )}
