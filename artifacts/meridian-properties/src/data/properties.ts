@@ -18,6 +18,12 @@ export interface Property {
   image: string;
   description: string;
   features: string[];
+  gallery?: string[];
+  amenities?: string[];
+  detailedDescription?: string;
+  coordinates?: { lat: number; lng: number };
+  yearBuilt?: number;
+  lotSize?: number;
 }
 
 export const properties: Property[] = [
@@ -36,7 +42,13 @@ export const properties: Property[] = [
     type: "Estate",
     image: listing1,
     description: "A magnificent estate featuring classical architecture, landscaped gardens, and unparalleled luxury amenities.",
-    features: ["Pool", "Home Theater", "Wine Cellar", "Gym", "Guest House"]
+    features: ["Pool", "Home Theater", "Wine Cellar", "Gym", "Guest House"],
+    gallery: [listing1, listing2, listing3, listing1, listing2],
+    amenities: ["Infinity Pool", "Private Home Theater", "Wine Cellar & Tasting Room", "Fully Equipped Gym", "Guest House", "Landscaped Gardens", "Smart Home System", "Security System", "Gated Entry"],
+    detailedDescription: "The Belvedere Estate represents the pinnacle of luxury living in Beverly Hills. This magnificent property combines classical architectural elegance with modern amenities, creating an unparalleled living experience. The estate sits on meticulously landscaped grounds, featuring mature trees, perfectly manicured lawns, and stunning garden vistas. Inside, the home offers expansive living spaces with soaring ceilings, custom millwork, and the finest finishes throughout. The gourmet kitchen features top-of-the-line appliances and opens to a spectacular outdoor entertainment area complete with an infinity pool, outdoor kitchen, and multiple seating areas perfect for hosting grand celebrations or intimate gatherings.",
+    coordinates: { lat: 34.0736, lng: -118.4004 },
+    yearBuilt: 2018,
+    lotSize: 2.5
   },
   {
     id: 2,
@@ -53,7 +65,13 @@ export const properties: Property[] = [
     type: "Penthouse",
     image: listing2,
     description: "Soaring above the city with breathtaking views, this modern penthouse epitomizes urban luxury living.",
-    features: ["City Views", "Concierge", "Private Elevator", "Terrace", "Smart Home"]
+    features: ["City Views", "Concierge", "Private Elevator", "Terrace", "Smart Home"],
+    gallery: [listing2, listing1, listing3, listing2, listing1],
+    amenities: ["360-Degree City Views", "24/7 Concierge Service", "Private Elevator Access", "Wraparound Terrace", "Smart Home Integration", "Chef's Kitchen", "Master Suite with Spa Bath", "Climate Control", "Floor-to-Ceiling Windows"],
+    detailedDescription: "Experience the ultimate in Manhattan luxury living from this exceptional penthouse residence. Perched high above the city, this architectural masterpiece offers breathtaking 360-degree views of the iconic skyline. The residence features an open-concept layout with floor-to-ceiling windows that flood the space with natural light. The gourmet kitchen is outfitted with premium appliances and custom cabinetry. The expansive wraparound terrace provides an exceptional outdoor living space, perfect for entertaining while taking in the stunning city vistas. Every detail has been carefully considered to create a sophisticated urban sanctuary.",
+    coordinates: { lat: 40.7589, lng: -73.9851 },
+    yearBuilt: 2020,
+    lotSize: 0.5
   },
   {
     id: 3,
@@ -70,7 +88,13 @@ export const properties: Property[] = [
     type: "Villa",
     image: listing3,
     description: "Perched on the cliffs of the Amalfi Coast, this villa offers Mediterranean elegance with spectacular sea views.",
-    features: ["Ocean View", "Infinity Pool", "Private Beach Access", "Wine Cellar", "Staff Quarters"]
+    features: ["Ocean View", "Infinity Pool", "Private Beach Access", "Wine Cellar", "Staff Quarters"],
+    gallery: [listing3, listing2, listing1, listing3, listing2],
+    amenities: ["Panoramic Sea Views", "Infinity Edge Pool", "Private Beach Access", "Wine Cellar", "Staff Quarters", "Mediterranean Gardens", "Al Fresco Dining Areas", "Outdoor Kitchen", "Private Dock"],
+    detailedDescription: "Villa Azure is a breathtaking Mediterranean masterpiece perched on the dramatic cliffs of the Amalfi Coast. This exceptional property seamlessly blends indoor and outdoor living, with terraces and loggias that capture the stunning sea views and gentle coastal breezes. The villa's architecture reflects traditional Italian elegance while incorporating modern luxury amenities. The infinity pool appears to merge with the azure Mediterranean waters below. Lush gardens surround the property, featuring native plants, olive trees, and fragrant citrus groves. The villa includes direct access to a private beach, making it a rare gem on this coveted coastline.",
+    coordinates: { lat: 40.6280, lng: 14.4849 },
+    yearBuilt: 2015,
+    lotSize: 1.8
   },
   {
     id: 4,
