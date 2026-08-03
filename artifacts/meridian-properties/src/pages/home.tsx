@@ -133,10 +133,10 @@ function Hero() {
                <option>$50,000,000</option>
              </select>
           </div>
-          <button className="bg-primary text-white p-6 md:px-14 md:py-[4.2rem] hover:bg-primary/90 transition-colors flex items-center justify-center h-full group w-full md:w-auto">
+          <a href="/properties" className="bg-primary text-white p-6 md:px-14 md:py-[4.2rem] hover:bg-primary/90 transition-colors flex items-center justify-center h-full group w-full md:w-auto">
              <Search className="w-5 h-5 md:mr-0 mr-3 group-hover:scale-110 transition-transform" />
              <span className="text-xs tracking-widest uppercase font-medium md:hidden">Search Properties</span>
-          </button>
+          </a>
         </div>
       </motion.div>
     </section>
@@ -164,9 +164,9 @@ function FeaturedListings() {
             <h2 className="text-[10px] font-semibold tracking-[0.2em] uppercase text-gray-400 mb-4">Exclusive Portfolio</h2>
             <h3 className="text-4xl md:text-5xl font-serif text-primary tracking-tight">A Collection of Distinction</h3>
           </div>
-          <button className="text-xs tracking-[0.2em] uppercase font-medium flex items-center group mt-8 md:mt-0 text-primary">
+          <a href="/properties" className="text-xs tracking-[0.2em] uppercase font-medium flex items-center group mt-8 md:mt-0 text-primary">
             View All Properties <ArrowRight className="w-4 h-4 ml-3 group-hover:translate-x-2 transition-transform duration-300" />
-          </button>
+          </a>
         </motion.div>
 
         <motion.div
